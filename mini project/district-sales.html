@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>District Sales Analytics - ShopMart</title>
+	<link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
+</head>
+<body>
+
+	<!-- Topbar Start -->
+	<div class="topbar">
+		<div class="container">
+			<div class="topleft">
+				<ul>
+					<li><a href="#">INR <i class="fas fa-caret-down"></i></a>
+						<ul>
+							<li><a href="index_usd.html">USD</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+
+			<div class="topcenter">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="profile.html" target="_blank">Company Profile</a></li>
+				</ul>
+			</div>
+
+			<div class="topright">
+				<ul>
+					<li><a href="#"><i class="fas fa-phone"></i> +91-87504-xxxxx</a></li>
+					<li><a href="#"><i class="fas fa-user"></i> My Profile <i class="fas fa-caret-down"></i></a>
+						<ul class="myprofile-dropdown">
+							<li><a href="cart.html">My Cart</a></li>
+							<li><a href="track-order.html">Track Order</a></li>
+							<li><a href="district-sales.html">District Sales</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Topbar End -->
+
+	<!-- Header Start -->
+	<div class="header">
+		<div class="container">
+			<div class="logo">
+				<a href="index.html"><img width="200" height="50" src="images/logo.png" alt="ShopMart"></a>
+			</div>
+			<div class="searchbar">
+				<form action="index.html">
+					<input type="search" class="searchField" placeholder="Search for products & brands">
+				</form>
+			</div>
+			<div class="headerright">
+				<ul>
+					<li><a href="district-sales.html"><i class="fas fa-chart-bar"></i> District Sales</a></li>
+					<li><a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a></li>
+					<li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+					<li><a href="#" class="signBtn">Login & Register</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Header End -->
+
+	<!-- District Sales Analytics Start -->
+	<div class="ds-section">
+		<div class="container">
+
+			<div class="ds-hero">
+				<div class="ds-hero-top">
+					<div>
+						<h2><i class="fas fa-chart-bar" style="color:#ffa800;"></i> District &amp; Mysuru Taluk Sales Analytics</h2>
+						<p>See which product is selling the most in each Karnataka district and Mysuru district taluk &mdash; including <strong>T. Narasipura</strong>. Orders placed on <a href="checkout.html" style="color:#d98200; font-weight:700;">Checkout</a> update this dashboard automatically.</p>
+					</div>
+					<div>
+						<a href="checkout.html" class="track-now-btn" style="padding:10px 16px; font-size:13px;">
+							<i class="fas fa-shopping-cart"></i> Place Order (Live Update)
+						</a>
+					</div>
+				</div>
+
+				<div class="ds-controls">
+					<button type="button" class="ds-tab-btn active" data-region="all">All Locations</button>
+					<button type="button" class="ds-tab-btn" data-region="mysuru-taluk">Mysuru Taluks (incl. T. Narasipura)</button>
+					<button type="button" class="ds-tab-btn" data-region="district">Karnataka Districts</button>
+					<select id="jumpLocationSelect" class="ds-select" aria-label="Select district or taluk"></select>
+				</div>
+			</div>
+
+			<!-- KPI Row -->
+			<div class="ds-kpi-grid">
+				<div class="ds-kpi-card">
+					<small>Total Units Sold</small>
+					<strong id="kpiTotalUnits">-</strong>
+					<span id="kpiLocationCount">Across locations</span>
+				</div>
+				<div class="ds-kpi-card">
+					<small>Total Sales Revenue</small>
+					<strong id="kpiTotalRevenue">-</strong>
+					<span id="kpiLiveCount">Includes baseline + live orders</span>
+				</div>
+				<div class="ds-kpi-card">
+					<small>Highest Selling Location</small>
+					<strong id="kpiTopDistrict">-</strong>
+					<span id="kpiTopDistrictUnits">-</span>
+				</div>
+				<div class="ds-kpi-card">
+					<small>Overall #1 Product</small>
+					<strong id="kpiTopProduct" style="font-size:17px;">-</strong>
+					<span id="kpiTopProductUnits">-</span>
+				</div>
+			</div>
+
+			<!-- Main Interactive Charts -->
+			<div class="ds-grid-2">
+				<div class="ds-card">
+					<div class="ds-card-header">
+						<div>
+							<h3><i class="fas fa-map-marker-alt" style="color:#ffa800;"></i> Top Product by District / Taluk</h3>
+							<p>Click any district or taluk below to inspect all products sold there.</p>
+						</div>
+					</div>
+					<div id="districtBarsContainer" class="ds-bar-list"></div>
+				</div>
+
+				<div class="ds-card">
+					<div class="ds-card-header">
+						<div>
+							<h3 id="selectedDistrictHeading"><i class="fas fa-trophy" style="color:#ffa800;"></i> T. Narasipura Breakdown</h3>
+							<p>Products ranked from highest to lowest units sold.</p>
+						</div>
+					</div>
+					<div id="selectedDistrictHighlight" class="ds-highlight-box"></div>
+					<div id="districtProductBars" class="ds-bar-list"></div>
+				</div>
+			</div>
+
+			<!-- Reverse Lookup: Where does a product sell most? -->
+			<div class="ds-card">
+				<div class="ds-card-header">
+					<div>
+						<h3><i class="fas fa-search-location" style="color:#ffa800;"></i> Which District Sells This Product the Most?</h3>
+						<p>Select any product to rank all districts &amp; Mysuru taluks by demand for that item.</p>
+					</div>
+					<select id="productLookupSelect" class="ds-select" aria-label="Select product"></select>
+				</div>
+				<div id="productWinnerHighlight" class="ds-highlight-box"></div>
+				<div id="productDistrictBars" class="ds-bar-list"></div>
+			</div>
+
+			<!-- Summary Matrix Table -->
+			<div class="ds-card">
+				<div class="ds-card-header">
+					<div>
+						<h3><i class="fas fa-table" style="color:#ffa800;"></i> District-wise Best Selling Product Summary</h3>
+						<p>Complete comparison of the #1 and #2 selling products in every location.</p>
+					</div>
+				</div>
+				<div class="orders-table-wrap">
+					<table class="orders-table">
+						<thead>
+							<tr>
+								<th>District / Taluk</th>
+								<th>Type</th>
+								<th>#1 Best Selling Product</th>
+								<th>Top Units (% Share)</th>
+								<th>Runner-Up Product</th>
+								<th>Total Units</th>
+								<th>Total Revenue</th>
+								<th>Inspect</th>
+							</tr>
+						</thead>
+						<tbody id="summaryTableBody"></tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- Live Sale Recorder (Demo Tool) -->
+			<div class="ds-card">
+				<div class="ds-card-header">
+					<div>
+						<h3><i class="fas fa-plus-circle" style="color:#ffa800;"></i> Record a Sale (Live Demo Update)</h3>
+						<p>Add a sale for <strong>T. Narasipura</strong> or any district to watch the rankings and charts recalculate immediately.</p>
+					</div>
+					<button type="button" id="resetDataBtn" class="ds-btn-secondary">
+						<i class="fas fa-undo"></i> Reset Sample Data
+					</button>
+				</div>
+				<form id="recordSaleForm" class="ds-form-row">
+					<div class="ds-field">
+						<label for="saleDistrictInput">District / Taluk</label>
+						<select id="saleDistrictInput" required></select>
+					</div>
+					<div class="ds-field">
+						<label for="saleProductInput">Product</label>
+						<select id="saleProductInput" required></select>
+					</div>
+					<div class="ds-field" style="max-width:140px; min-width:120px;">
+						<label for="saleQtyInput">Quantity</label>
+						<input type="number" id="saleQtyInput" min="1" max="500" value="10" required>
+					</div>
+					<button type="submit" class="ds-btn-primary">
+						<i class="fas fa-check"></i> Record Sale
+					</button>
+				</form>
+				<div id="saleToast" class="ds-toast"></div>
+				<ul id="recentLiveSalesList" class="ds-live-list"></ul>
+			</div>
+
+		</div>
+	</div>
+	<!-- District Sales Analytics End -->
+
+	<!-- Footer Start -->
+	<div class="footer">
+		<div class="container">
+			<div class="col-3">
+				<p><big>Address IN:</big><br>MYCEM</p>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Contact Anywhere</a></li>
+					<li><a href="#">Easy payment Method</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="#">Our New Brand</a></li>
+					<li><a href="#">Catalog</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">About us</a></li>
+					<li><a href="#">Jobs</a></li>
+					<li><a href="#">Corpoprative Clients</a></li>
+					<li><a href="#">Our Partner</a></li>
+					<li><a href="#">Terms of use</a></li>
+					<li><a href="#">Advertise with us</a></li>
+					<li><a href="#">Compare bank</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Warranty</a></li>
+					<li><a href="#">Check in</a></li>
+					<li><a href="#">How to place order</a></li>
+					<li><a href="#">Exchange and return</a></li>
+					<li><a href="#">Installation</a></li>
+					<li><a href="#">Quality of services</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+
+	<!-- Login Signup Form Start -->
+	<div class="loginBox">
+		<div class="closeBtn"><i class="fas fa-times"></i></div>
+		<div class="loginForm">
+			<h3>Login Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="Username or Email">
+				<input class="textField" type="password" placeholder="Password">
+				<input class="submitBtn" type="submit" value="Login">
+			</form>
+		</div>
+		<div class="registerForm">
+			<h3>Register Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="First Name">
+				<input class="textField" type="text" placeholder="Last Name">
+				<input class="textField" type="email" placeholder="Your Email">
+				<input class="textField" type="password" placeholder="New Password">
+				<input class="textField" type="password" placeholder="Confirm Password">
+				<input class="submitBtn" type="submit" value="Register">
+			</form>
+		</div>
+	</div>
+	<!-- Login Signup Form End -->
+
+	<script src="js/jquery-3.3.1.min.js"></script>
+	<script src="js/district-sales.js"></script>
+	<script>
+		(function () {
+			var DS = window.ShopMartDistrictSales;
+			var state = {
+				regionFilter: 'all',
+				selectedDistrict: 'T. Narasipura',
+				selectedProduct: 'Samsung Smart Mobile'
+			};
+
+			function escapeHtml(text) {
+				var div = document.createElement('div');
+				div.textContent = text == null ? '' : String(text);
+				return div.innerHTML;
+			}
+
+			function buildLocationOptgroups(selectEl, includeAllOption) {
+				var taluks = DS.getLocations('mysuru-taluk');
+				var districts = DS.getLocations('district');
+				var html = '';
+				if (includeAllOption) {
+					html += '<option value="">Jump to District / Taluk...</option>';
+				}
+				html += '<optgroup label="Mysuru District Taluks">';
+				taluks.forEach(function (loc) {
+					html += '<option value="' + escapeHtml(loc.name) + '">' + escapeHtml(loc.name) + '</option>';
+				});
+				html += '</optgroup><optgroup label="Karnataka Districts">';
+				districts.forEach(function (loc) {
+					html += '<option value="' + escapeHtml(loc.name) + '">' + escapeHtml(loc.name) + '</option>';
+				});
+				html += '</optgroup>';
+				selectEl.innerHTML = html;
+			}
+
+			function populateStaticSelectors() {
+				var jumpSelect = document.getElementById('jumpLocationSelect');
+				var saleDistrictSelect = document.getElementById('saleDistrictInput');
+				var productLookupSelect = document.getElementById('productLookupSelect');
+				var saleProductSelect = document.getElementById('saleProductInput');
+
+				buildLocationOptgroups(jumpSelect, true);
+				buildLocationOptgroups(saleDistrictSelect, false);
+				saleDistrictSelect.value = 'T. Narasipura';
+
+				var productsHtml = '';
+				DS.getProducts().forEach(function (p) {
+					productsHtml += '<option value="' + escapeHtml(p.name) + '">' + escapeHtml(p.name) + ' (' + DS.formatINR(p.price) + ')</option>';
+				});
+				productLookupSelect.innerHTML = productsHtml;
+				saleProductSelect.innerHTML = productsHtml;
+				productLookupSelect.value = state.selectedProduct;
+				saleProductSelect.value = 'Samsung Smart Mobile';
+			}
+
+			function renderAll() {
+				var summary = DS.getSummary(state.regionFilter);
+
+				// Ensure selected district is visible inside active region filter when possible
+				var stillInFilter = summary.districts.some(function (d) {
+					return d.district === state.selectedDistrict;
+				});
+				if (!stillInFilter && summary.districts.length > 0) {
+					state.selectedDistrict = summary.districts[0].district;
+				}
+
+				// KPIs
+				document.getElementById('kpiTotalUnits').textContent = summary.totalUnits.toLocaleString('en-IN');
+				document.getElementById('kpiLocationCount').textContent =
+					'Across ' + summary.totalLocations + ' ' + (state.regionFilter === 'mysuru-taluk' ? 'Mysuru taluks' : state.regionFilter === 'district' ? 'districts' : 'locations');
+				document.getElementById('kpiTotalRevenue').textContent = DS.formatINR(summary.totalRevenue);
+				document.getElementById('kpiLiveCount').textContent =
+					summary.liveOrdersCount > 0
+						? 'Includes ' + summary.liveOrdersCount + ' live order update(s)'
+						: 'Sample baseline data (place orders to update)';
+				document.getElementById('kpiTopDistrict').textContent = summary.topDistrict ? summary.topDistrict.district : '-';
+				document.getElementById('kpiTopDistrictUnits').textContent = summary.topDistrict
+					? summary.topDistrict.totalUnits.toLocaleString('en-IN') + ' units sold'
+					: '-';
+				document.getElementById('kpiTopProduct').textContent = summary.topProductOverall ? summary.topProductOverall.product : '-';
+				document.getElementById('kpiTopProductUnits').textContent = summary.topProductOverall
+					? summary.topProductOverall.units.toLocaleString('en-IN') + ' units sold'
+					: '-';
+
+				// Left chart: District bars
+				var barsEl = document.getElementById('districtBarsContainer');
+				var maxUnits = summary.districts.length > 0 ? summary.districts[0].totalUnits : 1;
+				barsEl.innerHTML = '';
+				summary.districts.forEach(function (d) {
+					var pct = maxUnits > 0 ? Math.max(4, Math.round((d.totalUnits / maxUnits) * 100)) : 0;
+					var badgeCls = d.group === 'mysuru-taluk' ? 'ds-badge taluk' : 'ds-badge district';
+					var row = document.createElement('div');
+					row.className = 'ds-bar-row' + (d.district === state.selectedDistrict ? ' selected' : '');
+					row.setAttribute('data-district', d.district);
+					row.innerHTML =
+						'<div class="ds-bar-row-top">' +
+							'<span class="ds-bar-title">' + escapeHtml(d.district) + ' <span class="' + badgeCls + '">' + escapeHtml(d.label) + '</span></span>' +
+							'<span class="ds-bar-meta">' + d.totalUnits.toLocaleString('en-IN') + ' units</span>' +
+						'</div>' +
+						'<div class="ds-track"><div class="ds-fill" style="width:' + pct + '%;"></div></div>' +
+						'<div class="ds-bar-sub">' +
+							'<span><i class="fas fa-trophy" style="color:#ffa800;"></i> Top: <strong>' + escapeHtml(d.topProduct ? d.topProduct.product : '-') + '</strong> (' + (d.topProduct ? d.topProduct.units : 0) + ' units, ' + d.topSharePct + '%)</span>' +
+							'<span>' + DS.formatINR(d.totalRevenue) + '</span>' +
+						'</div>';
+					row.addEventListener('click', function () {
+						state.selectedDistrict = d.district;
+						renderAll();
+					});
+					barsEl.appendChild(row);
+				});
+
+				// Right chart: Selected district product breakdown
+				var breakdown = DS.getDistrictBreakdown(state.selectedDistrict);
+				if (breakdown) {
+					document.getElementById('selectedDistrictHeading').innerHTML =
+						'<i class="fas fa-trophy" style="color:#ffa800;"></i> ' + escapeHtml(breakdown.district) + ' Breakdown';
+					var topProd = breakdown.topProduct;
+					document.getElementById('selectedDistrictHighlight').innerHTML =
+						'<div><strong>#1 Best Seller: ' + escapeHtml(topProd ? topProd.product : '-') + '</strong></div>' +
+						'<span>' + (topProd ? topProd.units : 0) + ' units &bull; ' + breakdown.topSharePct + '% of ' + escapeHtml(breakdown.district) + ' sales</span>';
+
+					var prodBarsEl = document.getElementById('districtProductBars');
+					prodBarsEl.innerHTML = '';
+					var maxProdUnits = (breakdown.rankedProducts[0] && breakdown.rankedProducts[0].units) || 1;
+					breakdown.rankedProducts.forEach(function (p, idx) {
+						var share = breakdown.totalUnits > 0 ? Math.round((p.units / breakdown.totalUnits) * 100) : 0;
+						var widthPct = Math.max(4, Math.round((p.units / maxProdUnits) * 100));
+						var item = document.createElement('div');
+						item.className = 'ds-bar-row' + (idx === 0 ? ' selected' : '');
+						item.innerHTML =
+							'<div class="ds-bar-row-top">' +
+								'<span class="ds-bar-title">#' + (idx + 1) + ' ' + escapeHtml(p.product) + (idx === 0 ? ' <span class="ds-badge winner">Most Sold</span>' : '') + '</span>' +
+								'<span class="ds-bar-meta">' + p.units.toLocaleString('en-IN') + ' units (' + share + '%)</span>' +
+							'</div>' +
+							'<div class="ds-track"><div class="ds-fill ' + (idx === 0 ? 'secondary' : '') + '" style="width:' + widthPct + '%;"></div></div>' +
+							'<div class="ds-bar-sub">' +
+								'<span>' + escapeHtml(p.category) + '</span>' +
+								'<span>' + DS.formatINR(p.revenue) + '</span>' +
+							'</div>';
+						item.addEventListener('click', function () {
+							state.selectedProduct = p.product;
+							document.getElementById('productLookupSelect').value = p.product;
+							renderProductLookup();
+						});
+						prodBarsEl.appendChild(item);
+					});
+				}
+
+				// Summary Matrix Table
+				var tbody = document.getElementById('summaryTableBody');
+				tbody.innerHTML = '';
+				summary.districts.forEach(function (d) {
+					var badgeCls = d.group === 'mysuru-taluk' ? 'ds-badge taluk' : 'ds-badge district';
+					var tr = document.createElement('tr');
+					tr.innerHTML =
+						'<td><strong>' + escapeHtml(d.district) + '</strong></td>' +
+						'<td><span class="' + badgeCls + '">' + escapeHtml(d.label) + '</span></td>' +
+						'<td><strong>' + escapeHtml(d.topProduct ? d.topProduct.product : '-') + '</strong></td>' +
+						'<td>' + (d.topProduct ? d.topProduct.units : 0) + ' units (' + d.topSharePct + '%)</td>' +
+						'<td>' + escapeHtml(d.runnerUp ? d.runnerUp.product + ' (' + d.runnerUp.units + ')' : '-') + '</td>' +
+						'<td>' + d.totalUnits.toLocaleString('en-IN') + '</td>' +
+						'<td>' + DS.formatINR(d.totalRevenue) + '</td>' +
+						'<td><button type="button" class="table-track-btn" data-inspect="' + escapeHtml(d.district) + '">View</button></td>';
+					tbody.appendChild(tr);
+				});
+
+				tbody.querySelectorAll('[data-inspect]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						state.selectedDistrict = btn.getAttribute('data-inspect');
+						renderAll();
+						document.getElementById('selectedDistrictHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+					});
+				});
+
+				renderProductLookup();
+				renderLiveSalesList();
+			}
+
+			function renderProductLookup() {
+				var ranked = DS.getProductTopDistricts(state.selectedProduct, state.regionFilter);
+				var winner = ranked[0] || null;
+				var highlight = document.getElementById('productWinnerHighlight');
+				if (winner) {
+					highlight.innerHTML =
+						'<div><strong>Highest Demand for ' + escapeHtml(state.selectedProduct) + ': ' + escapeHtml(winner.district) + '</strong></div>' +
+						'<span>' + winner.units.toLocaleString('en-IN') + ' units sold &bull; ' + DS.formatINR(winner.revenue) + '</span>';
+				}
+				var maxUnits = winner && winner.units > 0 ? winner.units : 1;
+				var container = document.getElementById('productDistrictBars');
+				container.innerHTML = '';
+				ranked.slice(0, 8).forEach(function (row, idx) {
+					var widthPct = row.units > 0 ? Math.max(4, Math.round((row.units / maxUnits) * 100)) : 0;
+					var el = document.createElement('div');
+					el.className = 'ds-bar-row' + (idx === 0 ? ' selected' : '');
+					el.innerHTML =
+						'<div class="ds-bar-row-top">' +
+							'<span class="ds-bar-title">#' + (idx + 1) + ' ' + escapeHtml(row.district) + (row.isTopInDistrict ? ' <span class="ds-badge winner">#1 Product Here</span>' : '') + '</span>' +
+							'<span class="ds-bar-meta">' + row.units.toLocaleString('en-IN') + ' units</span>' +
+						'</div>' +
+						'<div class="ds-track"><div class="ds-fill blue" style="width:' + widthPct + '%;"></div></div>' +
+						'<div class="ds-bar-sub">' +
+							'<span>' + escapeHtml(row.label) + ' &bull; ' + row.districtSharePct + '% of local sales</span>' +
+							'<span>' + DS.formatINR(row.revenue) + '</span>' +
+						'</div>';
+					el.addEventListener('click', function () {
+						state.selectedDistrict = row.district;
+						renderAll();
+					});
+					container.appendChild(el);
+				});
+			}
+
+			function renderLiveSalesList() {
+				var live = DS.getAllRecords().filter(function (r) {
+					return r.source !== 'seed';
+				}).slice(-5).reverse();
+				var ul = document.getElementById('recentLiveSalesList');
+				if (live.length === 0) {
+					ul.innerHTML = '<li><span>No live orders recorded yet. Submit the form above or place an order on <a href="checkout.html" style="color:#d98200;">checkout.html</a>.</span></li>';
+					return;
+				}
+				ul.innerHTML = live.map(function (r) {
+					return '<li>' +
+						'<span><strong>' + escapeHtml(r.district) + '</strong> &mdash; ' + escapeHtml(r.product) + ' &times; ' + r.quantity + (r.trackingId ? ' (' + escapeHtml(r.trackingId) + ')' : '') + '</span>' +
+						'<span>' + DS.formatINR(r.revenue) + ' &bull; ' + escapeHtml(r.timestamp) + '</span>' +
+					'</li>';
+				}).join('');
+			}
+
+			// Event listeners
+			document.querySelectorAll('.ds-tab-btn').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					document.querySelectorAll('.ds-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+					btn.classList.add('active');
+					state.regionFilter = btn.getAttribute('data-region');
+					renderAll();
+				});
+			});
+
+			document.getElementById('jumpLocationSelect').addEventListener('change', function () {
+				if (!this.value) {
+					return;
+				}
+				state.selectedDistrict = this.value;
+				var locMeta = DS.getLocationMeta(this.value);
+				if (locMeta && state.regionFilter !== 'all' && state.regionFilter !== locMeta.group) {
+					state.regionFilter = 'all';
+					document.querySelectorAll('.ds-tab-btn').forEach(function (b) {
+						b.classList.toggle('active', b.getAttribute('data-region') === 'all');
+					});
+				}
+				renderAll();
+				document.getElementById('selectedDistrictHeading').scrollIntoView({ behavior: 'smooth', block: 'center' });
+				this.value = '';
+			});
+
+			document.getElementById('productLookupSelect').addEventListener('change', function () {
+				state.selectedProduct = this.value;
+				renderProductLookup();
+			});
+
+			document.getElementById('recordSaleForm').addEventListener('submit', function (e) {
+				e.preventDefault();
+				var district = document.getElementById('saleDistrictInput').value;
+				var product = document.getElementById('saleProductInput').value;
+				var qty = parseInt(document.getElementById('saleQtyInput').value, 10) || 1;
+				var entry = DS.recordSale({ district: district, product: product, quantity: qty, source: 'demo' });
+				if (entry) {
+					state.selectedDistrict = district;
+					state.selectedProduct = product;
+					document.getElementById('productLookupSelect').value = product;
+					renderAll();
+					var toast = document.getElementById('saleToast');
+					toast.innerHTML = '<i class="fas fa-check-circle"></i> Added ' + entry.quantity + ' unit(s) of <strong>' + escapeHtml(entry.product) + '</strong> to <strong>' + escapeHtml(entry.district) + '</strong> (' + DS.formatINR(entry.revenue) + '). Rankings updated!';
+					toast.style.display = 'block';
+				}
+			});
+
+			document.getElementById('resetDataBtn').addEventListener('click', function () {
+				DS.resetData();
+				state.selectedDistrict = 'T. Narasipura';
+				var toast = document.getElementById('saleToast');
+				toast.innerHTML = '<i class="fas fa-undo"></i> Sample baseline data restored.';
+				toast.style.display = 'block';
+				renderAll();
+			});
+
+			populateStaticSelectors();
+			renderAll();
+
+			// Handle optional ?district= query param
+			var params = new URLSearchParams(window.location.search);
+			var qpDistrict = params.get('district');
+			if (qpDistrict && DS.getLocationMeta(qpDistrict)) {
+				state.selectedDistrict = DS.getLocationMeta(qpDistrict).name;
+				renderAll();
+			}
+		})();
+
+		$(function () {
+			$(".topbar ul li").click(function () {
+				$(".topbar ul li").not(this).find("ul").slideUp();
+				$(this).find("ul").slideToggle();
+			});
+			$(".topbar ul li ul li").click(function (e) {
+				e.stopPropagation();
+			});
+			$(".signBtn").click(function (e) {
+				e.preventDefault();
+				$("body").css("overflow", "hidden");
+				$(".loginBox").slideDown();
+			});
+			$(".closeBtn").click(function () {
+				$("body").css("overflow", "visible");
+				$(".loginBox").slideUp();
+			});
+		});
+	</script>
+</body>
+</html>

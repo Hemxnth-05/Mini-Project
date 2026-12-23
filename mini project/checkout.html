@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Checkout Page</title>
+	<!-- Font Awesome, Style -->
+	<link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
+	<link rel="stylesheet" type="text/css" href="css/smoothproducts.css">
+</head>
+<body>
+	<!-- Topbar Start -->
+<div class="topbar">
+		<div class="container">
+	
+			<!-- Top Left -->
+			<div class="topleft">
+				<ul>
+					<li><a href="#">INR <i class="fas fa-caret-down"></i></a>
+					</li>
+				</ul>
+			</div>
+	
+			<!-- Top Center -->
+			<div class="topcenter">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="contactus.html" target="_blank">Contact Us</a></li>
+					<li><a href="profile.html" target="_blank">Company Profile</a></li>
+				</ul>
+			</div>
+	
+			<!-- Top Right -->
+			<div class="topright">
+				<ul>
+					<li><a href="#"><i class="fas fa-phone"></i> +91-87504-xxxxx</a></li>
+					<li><a href="#"><i class="fas fa-user"></i> My Profile <i class="fas fa-caret-down"></i></a>
+						<ul class="myprofile-dropdown">
+							<li><a href="cart.html">My Cart</a></li>
+							<li><a href="track-order.html">Track Order</a></li>
+							<li><a href="district-sales.html">District Sales</a></li>
+							<li><a href="track-order.html?id=SM-TRK-1003">Delivered Order</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Topbar End -->
+	
+	
+	<!-- Header Start -->
+	<div class="header">
+		<div class="container">
+			<div class="logo">
+				<img width="200" height="50" src="images/logo.png">
+			</div>
+			<div class="searchbar">
+				<form>
+					<input type="search" class="searchField" placeholder="Search for products & brands">
+				</form>
+			</div>
+			<div class="headerright">
+				<ul>
+					<!-- <li><a href="#"><i class="fas fa-heart"></i> Wishlist</a></li> -->
+					<li><a href="district-sales.html"><i class="fas fa-chart-bar"></i> District Sales</a></li>
+					<li><a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a></li>
+					<li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+					<li><a href="#" class="signBtn">Login & Register</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Header End -->
+	
+
+	<!-- Checkout Start -->
+	<div class="checkout">
+		<div class="container">
+			<h2>Your Order</h2>
+
+			<!-- Order Confirmation & Delivery Tracking ID Banner Start -->
+			<div id="orderConfirmationCard" class="order-confirmation-card">
+				<div class="order-confirmation-header">
+					<div class="order-confirmation-title">
+						<i class="fas fa-check-circle"></i>
+						<div>
+							<h3>Order Successfully Placed!</h3>
+							<p>Your delivery tracking ID has been generated. Use it anytime to track your shipment.</p>
+						</div>
+					</div>
+					<div class="tracking-id-highlight">
+						<span class="label">Delivery Tracking ID</span>
+						<strong id="generatedTrackingId">-</strong>
+						<button type="button" id="copyTrackingIdBtn" class="tracking-copy-btn"><i class="fas fa-copy"></i> Copy</button>
+					</div>
+				</div>
+				<div class="order-confirmation-meta">
+					<div class="order-meta-item">
+						<small>Customer</small>
+						<span id="confirmCustomer">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Shipping Method</small>
+						<span id="confirmShipping">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Payment Method</small>
+						<span id="confirmBilling">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>District / Taluk</small>
+						<span id="confirmDistrict">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Estimated Delivery</small>
+						<span id="confirmEta">-</span>
+					</div>
+				</div>
+				<div class="order-confirmation-actions">
+					<a id="trackOrderNowLink" href="track-order.html" class="track-now-btn"><i class="fas fa-shipping-fast"></i> Track Your Delivery</a>
+					<a id="viewDistrictSalesLink" href="district-sales.html" class="continue-shop-btn" style="background:#2f80ed;"><i class="fas fa-chart-bar"></i> View District Sales</a>
+					<a href="index.html" class="continue-shop-btn">Continue Shopping</a>
+				</div>
+			</div>
+			<!-- Order Confirmation & Delivery Tracking ID Banner End -->
+
+			<!-- Checkout Inner Start -->
+			<div class="checkout-inner">
+				<form id="checkoutOrderForm" onsubmit="return placeOrder(event)">
+					<div class="checkout-form-steps">
+						<h4>Personal Detail</h4>
+						<input type="text" id="customerName" class="textfield" placeholder="Your Name" required="">
+						<input type="email" id="customerEmail" class="textfield" placeholder="Your Email">
+						<input type="text" id="customerPhone" class="textfield" placeholder="Your Phone No.">
+					</div>
+					<div class="checkout-form-steps">
+						<h4>Shipping Address</h4>
+						<select id="shippingCountry" class="textfield">
+							<option value="">Select Country</option>
+							<option value="INDIA" selected>INDIA</option>
+							<option value="USA">USA</option>
+							<option value="UK">UK</option>
+							<option value="UAE">UAE</option>
+						</select>
+						<select id="shippingState" class="textfield" required>
+							<option value="">Select State</option>
+							<option value="Karnataka" selected>Karnataka</option>
+							<option value="Maharashtra">Maharashtra</option>
+							<option value="Tamil Nadu">Tamil Nadu</option>
+							<option value="Kerala">Kerala</option>
+							<option value="Telangana">Telangana</option>
+						</select>
+						<select id="shippingDistrict" class="textfield" required>
+							<option value="">Select District / Taluk</option>
+						</select>
+						<input type="text" id="shippingAddress" class="textfield" placeholder="Full Address" required="">
+					</div>
+					<div class="checkout-form-steps">
+						<h4>Shipping Options</h4>
+						<label for="radio1">
+							<input type="radio" name="shippingoptions" id="radio1" value="Delivery by courier - during the day free shipping" checked>
+							Delivery by courier - during the day free shipping
+						</label>
+						<label for="radio2">
+							<input type="radio" name="shippingoptions" id="radio2" value="Urgent Delivery - delivery in 1 hour free shipping">
+							Urgent Delivery - delivery in 1 hour free shipping
+						</label>
+						<label for="radio3">
+							<input type="radio" name="shippingoptions" id="radio3" value="Pickup - you can pickup 9AM to 8PM">
+							Pickup - you can pickup 9AM to 8PM
+						</label>
+					</div>
+					<div class="checkout-form-steps">
+						<h4>Billing Options</h4>
+						<label for="radio4">
+							<input type="radio" name="billingoptions" id="radio4" value="In Cash" checked>
+							In Cash
+						</label>
+						<label for="radio5">
+							<input type="radio" name="billingoptions" id="radio5" value="Visa">
+							Visa
+						</label>
+						<label for="radio6">
+							<input type="radio" name="billingoptions" id="radio6" value="Mobile Banking">
+							Mobile Banking
+						</label>
+						<label for="radio7">
+							<input type="radio" name="billingoptions" id="radio7" value="Wallet">
+							Wallet
+						</label>
+					</div>
+					<input type="submit" id="placeOrderButton" class="submitorder-button" value="Submit Order">
+				</form>
+			</div>
+			<!-- Checkout Inner End -->
+			
+			
+			<!-- Order List Start-->
+			<div class="orderlist">
+				<h3>Your Cart</h3>
+				<ul id="checkoutItems" class="checkout-cart-items"></ul>
+				<p>Items <span id="orderQtyValue">0</span></p>
+				<p>Subtotal <span id="orderSubtotalValue">&#8377;0</span></p>
+				<input type="text" id="promoCodeInput" class="textfield" placeholder="Promo Code : STORE8888">
+				<input type="button" id="applyPromoBtn" class="applycode-button" value="Apply Promo Code">
+				<p>Order Total <span id="orderTotalValue">&#8377;0</span></p>
+				<p id="emptyCartMessage" class="checkout-empty-message" hidden>Your cart is empty. <a href="index.html">Continue shopping</a>.</p>
+			</div>
+			<!-- Order List End-->
+
+		</div>
+	</div>
+	<!-- Checkout End -->
+
+	<!-- Footer Start -->
+<div class="footer">
+		<div class="container">
+			<div class="col-3">
+				<p><big>Address IN:</big><br>MYCEM</p>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Contact Anywhere</a></li>
+					<li><a href="#">Easy payment Method</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="#">Fast Shipping</a></li>
+					<li><a href="#">Our New Brand</a></li>
+					<li><a href="#">Catalog</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">About us</a></li>
+					<li><a href="#">Jobs</a></li>
+					<li><a href="#">Corpoprative Clients</a></li>
+					<li><a href="#">Our Partner</a></li>
+					<li><a href="#">Terms of use</a></li>
+					<li><a href="#">Advertise with us</a></li>
+					<li><a href="#">Compare bank</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Warranty</a></li>
+					<li><a href="#">Check in</a></li>
+					<li><a href="#">How to place order</a></li>
+					<li><a href="#">Exchange and return</a></li>
+					<li><a href="#">Installation</a></li>
+					<li><a href="#">Quality of services</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+
+	<!-- Login Signup Form Start -->
+	<div class="loginBox">
+		<div class="closeBtn"><i class="fas fa-times"></i></div>
+		<div class="loginForm">
+			<h3>Login Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="Username or Email">
+				<input class="textField" type="password" placeholder="Password">
+				<input class="submitBtn" type="submit" value="Login">
+			</form>
+		</div>
+		<div class="registerForm">
+			<h3>Register Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="First Name">
+				<input class="textField" type="text" placeholder="Last Name">
+				<input class="textField" type="email" placeholder="Your Email">
+				<input class="textField" type="password" placeholder="New Password">
+				<input class="textField" type="password" placeholder="Confirm Password">
+				<input class="submitBtn" type="submit" value="Register">
+			</form>
+		</div>
+	</div>
+	<!-- Login Signup Form End -->
+
+	
+	<!-- Product View Box / Quick Product View Start -->
+	<div class="productViewBox">
+		<h3>Apple Macbook Pro MQ032 14.5' Inter Core i7 5550U 8GB DDR3</h3>
+		<div class="productViewBox-closeBtn"><i class="fas fa-times"></i></div>
+		<div class="productViewBoxImg">
+			<img src="images/img1.jpg">
+		</div>
+		<div class="productViewBoxDetail">
+			<h5><b>Price : </b> <i class="fas fa-dollar-sign"></i> 598</h5>
+			<h5><b>Brand : </b> Apple</h5>
+			<h5><b>Warranty : </b> 12 Months</h5>
+			<h5><b>Delivery of the city : </b> Free</h5>
+			<h5><b>Payment : </b> COD, Visa, Mastercard, Debit, Credit, Installation</h5>
+			<h5><b>Availability : </b> in Stock</h5>
+			<h5><b>Product Code : </b> GA000006488</h5>
+			<a href="#" class="addtocart"><i class="fas fa-heart"></i> Add to Cart</a>
+			<a href="#" class="writereview"><i class="fas fa-pen"></i> Write a review</a>
+			<a href="#" class="buynow"><i class="fas fa-shopping-cart"></i> Buy Now</a>
+		</div>
+	</div>
+	<!-- Product View Box / Quick Product View End -->
+
+	
+
+<!-- Jquery V.3.3.1 -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<script src="js/jquery.cycle.js"></script>
+<script src="js/owl.carousel.min.js"></script>
+<script src="js/smoothproducts.min.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/tracking.js"></script>
+<script src="js/district-sales.js"></script>
+<script>
+	var promoDiscount = 0;
+
+	var districtsByState = {
+		'Karnataka': ['T. Narasipura', 'Mysuru City', 'Bengaluru Urban'],
+		'Maharashtra': ['Mumbai City', 'Pune'],
+		'Tamil Nadu': ['Chennai', 'Madurai'],
+		'Kerala': ['Ernakulam', 'Thiruvananthapuram'],
+		'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad']
+	};
+
+	function formatINR(value) {
+		return '₹' + value.toLocaleString('en-IN');
+	}
+
+	function updateDistrictOptions() {
+		var state = document.getElementById('shippingState').value;
+		var districtSelect = document.getElementById('shippingDistrict');
+		var districts = districtsByState[state] || [];
+		districtSelect.replaceChildren();
+
+		var placeholder = document.createElement('option');
+		placeholder.value = '';
+		placeholder.textContent = 'Select District / Taluk';
+		districtSelect.appendChild(placeholder);
+		districts.forEach(function (district) {
+			var option = document.createElement('option');
+			option.value = district;
+			option.textContent = district;
+			districtSelect.appendChild(option);
+		});
+		if (state === 'Karnataka') {
+			districtSelect.value = 'T. Narasipura';
+		}
+	}
+
+	function updateOrderPricing() {
+		var items = window.ShopMartCart.getItems();
+		var itemList = document.getElementById('checkoutItems');
+		var subtotal = 0;
+		var quantity = 0;
+		itemList.replaceChildren();
+
+		items.forEach(function (item) {
+			var row = document.createElement('li');
+			var description = document.createElement('span');
+			var total = document.createElement('strong');
+			description.textContent = item.name + ' × ' + item.quantity;
+			total.textContent = formatINR(item.total);
+			row.appendChild(description);
+			row.appendChild(total);
+			itemList.appendChild(row);
+			subtotal += item.total;
+			quantity += item.quantity;
+		});
+
+		var finalTotal = Math.max(0, subtotal - promoDiscount);
+		document.getElementById('orderQtyValue').textContent = quantity;
+		document.getElementById('orderSubtotalValue').textContent = formatINR(subtotal);
+		document.getElementById('orderTotalValue').textContent = formatINR(finalTotal);
+		document.getElementById('emptyCartMessage').hidden = items.length > 0;
+		document.getElementById('placeOrderButton').disabled = items.length === 0;
+		return {
+			items: items,
+			productName: items.map(function (item) {
+				return item.name + ' × ' + item.quantity;
+			}).join(', '),
+			quantity: quantity,
+			subtotal: subtotal,
+			total: finalTotal
+		};
+	}
+
+	document.getElementById('shippingState').addEventListener('change', updateDistrictOptions);
+	updateDistrictOptions();
+	updateOrderPricing();
+
+	function placeOrder(event) {
+		event.preventDefault();
+
+		var name = document.getElementById('customerName').value.trim();
+		var email = document.getElementById('customerEmail').value.trim();
+		var phone = document.getElementById('customerPhone').value.trim();
+		var country = document.getElementById('shippingCountry').value;
+		var state = document.getElementById('shippingState').value;
+		var district = document.getElementById('shippingDistrict').value;
+		var street = document.getElementById('shippingAddress').value.trim();
+		var addressParts = [street, district, state, country].filter(Boolean);
+		var fullAddress = addressParts.join(', ');
+
+		var shippingEl = document.querySelector('input[name="shippingoptions"]:checked');
+		var billingEl = document.querySelector('input[name="billingoptions"]:checked');
+		var shippingMethod = shippingEl ? shippingEl.value : 'Delivery by courier - during the day free shipping';
+		var billingMethod = billingEl ? billingEl.value : 'In Cash';
+		var pricing = updateOrderPricing();
+		if (pricing.items.length === 0) {
+			return false;
+		}
+
+		var order = window.ShopMartTracking.createOrder({
+			customerName: name,
+			customerEmail: email,
+			customerPhone: phone,
+			district: district,
+			shippingAddress: fullAddress,
+			shippingMethod: shippingMethod,
+			billingMethod: billingMethod,
+			productName: pricing.productName,
+			quantity: pricing.quantity,
+			total: formatINR(pricing.total),
+			items: pricing.items
+		});
+
+		if (window.ShopMartDistrictSales && district) {
+			pricing.items.forEach(function (item) {
+				window.ShopMartDistrictSales.recordSale({
+					district: district,
+					product: item.name,
+					quantity: item.quantity,
+					unitPrice: item.unitPrice,
+					source: 'checkout',
+					trackingId: order.trackingId
+				});
+			});
+		}
+		window.ShopMartCart.clear();
+
+		document.getElementById('generatedTrackingId').textContent = order.trackingId;
+		document.getElementById('confirmCustomer').textContent = order.customerName;
+		document.getElementById('confirmShipping').textContent = order.shippingMethod;
+		document.getElementById('confirmBilling').textContent = order.billingMethod;
+		document.getElementById('confirmDistrict').textContent = district || 'Not specified';
+		document.getElementById('confirmEta').textContent = order.estimatedDelivery;
+
+		var trackLink = document.getElementById('trackOrderNowLink');
+		trackLink.href = 'track-order.html?id=' + encodeURIComponent(order.trackingId);
+		var salesLink = document.getElementById('viewDistrictSalesLink');
+		salesLink.href = district
+			? 'district-sales.html?district=' + encodeURIComponent(district)
+			: 'district-sales.html';
+
+		var card = document.getElementById('orderConfirmationCard');
+		card.classList.add('visible');
+		card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+		return false;
+	}
+
+	document.getElementById('copyTrackingIdBtn').addEventListener('click', function () {
+		var trackingId = document.getElementById('generatedTrackingId').textContent.trim();
+		var btn = this;
+		if (trackingId && trackingId !== '-' && navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(trackingId).then(function () {
+				btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+				setTimeout(function () {
+					btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+				}, 1500);
+			});
+		}
+	});
+
+	document.getElementById('applyPromoBtn').addEventListener('click', function () {
+		var code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+		if (code === 'STORE8888') {
+			promoDiscount = 500;
+			updateOrderPricing();
+			alert('Promo code STORE8888 applied! ₹500 discount added.');
+		} else {
+			alert('Invalid promo code. Try STORE8888.');
+		}
+	});
+	$("#sliderShuffle").cycle({
+		next: '#next',
+		prev: '#prev'
+	});
+	
+	$('.owl-carousel').owlCarousel({
+		items:4,
+		loop:true,
+		margin:15,
+		autoplay:true,
+		autoplayTimeout:3000, //3 Second
+		nav:true,
+		responsiveClass:true,
+		responsive:{
+			0:{
+				items:1,
+				nav:true
+			},
+			600:{
+				items:3,
+				nav:true
+			},
+			1000:{
+				items:4,
+				nav:true
+			}
+		}
+
+	});
+
+	$(function(){
+		$(".topbar ul li").click(function(){
+			$(".topbar ul li").not(this).find("ul").slideUp();
+			$(this).find("ul").slideToggle();
+		});
+		$(".topbar ul li ul li, productCategories ul li .megamenu").click(function(e){
+			e.stopPropagation();	
+		});
+		$(".productCategories ul li").click(function(){
+			$(".productCategories ul li").not(this).find(".megamenu").hide();
+			$(this).find(".megamenu").toggle();
+		});
+		$(".otherInfoBody").hide();
+		$(".otherInfoHandle").click(function(){
+			$(".otherInfoBody").slideToggle();
+		});
+		$(".signBtn").click(function(){
+			$("body").css("overflow", "hidden");
+			$(".loginBox").slideDown();
+		});
+		$(".closeBtn").click(function(){
+			$("body").css("overflow", "visible");
+			$(".loginBox").slideUp();
+		});
+		$(".productViewBtn").click(function(e){
+			e.preventDefault();
+			$("body").css("overflow", "hidden");
+			$(".productViewBox").slideDown();
+		});
+		$(".productViewBox-closeBtn").click(function(){
+			$("body").css("overflow", "visible");
+			$(".productViewBox").slideUp();
+		});
+
+		$(".sp-wrap").smoothproducts();
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Track Your Order - ShopMart</title>
+	<link rel="stylesheet" type="text/css" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	<link rel="stylesheet" type="text/css" href="css/owl.carousel.min.css">
+</head>
+<body>
+
+	<!-- Topbar Start -->
+	<div class="topbar">
+		<div class="container">
+			<div class="topleft">
+				<ul>
+					<li><a href="#">INR <i class="fas fa-caret-down"></i></a>
+						<ul>
+							<li><a href="index_usd.html">USD</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+
+			<div class="topcenter">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="profile.html" target="_blank">Company Profile</a></li>
+				</ul>
+			</div>
+
+			<div class="topright">
+				<ul>
+					<li><a href="#"><i class="fas fa-phone"></i> +91-87504-xxxxx</a></li>
+					<li><a href="#"><i class="fas fa-user"></i> My Profile <i class="fas fa-caret-down"></i></a>
+						<ul class="myprofile-dropdown">
+							<li><a href="cart.html">My Cart</a></li>
+							<li><a href="track-order.html">Track Order</a></li>
+							<li><a href="track-order.html?id=SM-TRK-1003">Delivered Order</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Topbar End -->
+
+	<!-- Header Start -->
+	<div class="header">
+		<div class="container">
+			<div class="logo">
+				<a href="index.html"><img width="200" height="50" src="images/logo.png" alt="ShopMart"></a>
+			</div>
+			<div class="searchbar">
+				<form action="index.html">
+					<input type="search" class="searchField" placeholder="Search for products & brands">
+				</form>
+			</div>
+			<div class="headerright">
+				<ul>
+					<li><a href="district-sales.html"><i class="fas fa-chart-bar"></i> District Sales</a></li>
+					<li><a href="track-order.html"><i class="fas fa-truck"></i> Track Order</a></li>
+					<li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+					<li><a href="#" class="signBtn">Login & Register</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Header End -->
+
+	<!-- Delivery Tracking Section Start -->
+	<div class="tracking-section">
+		<div class="container">
+
+			<div class="tracking-hero">
+				<h2><i class="fas fa-shipping-fast" style="color:#ffa800;"></i> Track Your Delivery</h2>
+				<p>Enter your ShopMart Delivery Tracking ID below to view real-time shipment status, courier checkpoints, and estimated delivery date.</p>
+
+				<form id="trackingLookupForm" class="tracking-search-form">
+					<input type="text" id="trackingIdInput" class="tracking-search-input" placeholder="Enter Delivery Tracking ID (e.g. SM-TRK-1001)" required>
+					<button type="submit" class="tracking-search-btn"><i class="fas fa-search"></i> Track Delivery</button>
+				</form>
+
+				<div class="sample-tracking-bar" id="sampleTrackingBar">
+					<span>Try Sample IDs:</span>
+					<button type="button" class="sample-chip" data-id="SM-TRK-1001">SM-TRK-1001 (In Transit)</button>
+					<button type="button" class="sample-chip" data-id="SM-TRK-1002">SM-TRK-1002 (Out for Delivery)</button>
+					<button type="button" class="sample-chip" data-id="SM-TRK-1003">SM-TRK-1003 (Delivered)</button>
+				</div>
+			</div>
+
+			<div id="trackingErrorBox" class="tracking-error-box">
+				<i class="fas fa-exclamation-triangle"></i>
+				<span id="trackingErrorText">No shipment found for that Delivery Tracking ID.</span>
+			</div>
+
+			<div id="trackingResultCard" class="tracking-result-card">
+				<div class="tracking-result-top">
+					<div>
+						<div class="tracking-id-highlight">
+							<span class="label">Tracking ID</span>
+							<strong id="resTrackingId">-</strong>
+							<button type="button" id="resCopyBtn" class="tracking-copy-btn"><i class="fas fa-copy"></i> Copy</button>
+						</div>
+					</div>
+					<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+						<span id="resStatusBadge" class="tracking-status-badge">-</span>
+						<button type="button" id="advanceStageBtn" class="track-now-btn" style="padding:8px 14px; font-size:13px;">
+							<i class="fas fa-forward"></i> Simulate Next Delivery Step
+						</button>
+					</div>
+				</div>
+
+				<div class="order-confirmation-meta">
+					<div class="order-meta-item">
+						<small>Product</small>
+						<span id="resProduct">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Customer</small>
+						<span id="resCustomer">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Carrier</small>
+						<span id="resCarrier">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Estimated Delivery</small>
+						<span id="resEta">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Order Total</small>
+						<span id="resTotal">-</span>
+					</div>
+					<div class="order-meta-item">
+						<small>Destination</small>
+						<span id="resAddress">-</span>
+					</div>
+				</div>
+
+				<div class="tracking-stepper" id="trackingStepper"></div>
+
+				<div class="tracking-timeline-list">
+					<h4><i class="fas fa-history" style="color:#ffa800;"></i> Shipment Checkpoint History</h4>
+					<div id="trackingTimeline"></div>
+				</div>
+			</div>
+
+			<div class="recent-orders-card">
+				<h3><i class="fas fa-list-alt" style="color:#ffa800;"></i> Recent &amp; Sample Orders</h3>
+				<div class="orders-table-wrap">
+					<table class="orders-table">
+						<thead>
+							<tr>
+								<th>Delivery Tracking ID</th>
+								<th>Product</th>
+								<th>Customer</th>
+								<th>Status</th>
+								<th>Estimated Delivery</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody id="recentOrdersBody"></tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<!-- Delivery Tracking Section End -->
+
+	<!-- Footer Start -->
+	<div class="footer">
+		<div class="container">
+			<div class="col-3">
+				<p><big>Address IN:</big><br>MYCEM</p>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Contact Anywhere</a></li>
+					<li><a href="#">Easy payment Method</a></li>
+					<li><a href="track-order.html">Track Order</a></li>
+					<li><a href="district-sales.html">District Sales</a></li>
+					<li><a href="#">Fast Shipping</a></li>
+					<li><a href="#">Our New Brand</a></li>
+					<li><a href="#">Catalog</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">About us</a></li>
+					<li><a href="#">Jobs</a></li>
+					<li><a href="#">Corpoprative Clients</a></li>
+					<li><a href="#">Our Partner</a></li>
+					<li><a href="#">Terms of use</a></li>
+					<li><a href="#">Advertise with us</a></li>
+					<li><a href="#">Compare bank</a></li>
+				</ul>
+			</div>
+			<div class="col-3">
+				<ul>
+					<li><a href="#">Warranty</a></li>
+					<li><a href="#">Check in</a></li>
+					<li><a href="#">How to place order</a></li>
+					<li><a href="#">Exchange and return</a></li>
+					<li><a href="#">Installation</a></li>
+					<li><a href="#">Quality of services</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<!-- Footer End -->
+
+	<!-- Login Signup Form Start -->
+	<div class="loginBox">
+		<div class="closeBtn"><i class="fas fa-times"></i></div>
+		<div class="loginForm">
+			<h3>Login Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="Username or Email">
+				<input class="textField" type="password" placeholder="Password">
+				<input class="submitBtn" type="submit" value="Login">
+			</form>
+		</div>
+		<div class="registerForm">
+			<h3>Register Form</h3>
+			<form>
+				<input class="textField" type="text" placeholder="First Name">
+				<input class="textField" type="text" placeholder="Last Name">
+				<input class="textField" type="email" placeholder="Your Email">
+				<input class="textField" type="password" placeholder="New Password">
+				<input class="textField" type="password" placeholder="Confirm Password">
+				<input class="submitBtn" type="submit" value="Register">
+			</form>
+		</div>
+	</div>
+	<!-- Login Signup Form End -->
+
+	<script src="js/jquery-3.3.1.min.js"></script>
+	<script src="js/tracking.js"></script>
+	<script>
+		(function () {
+			var activeTrackingId = null;
+
+			function escapeHtml(text) {
+				var div = document.createElement('div');
+				div.textContent = text == null ? '' : String(text);
+				return div.innerHTML;
+			}
+
+			function getQueryParam(name) {
+				var params = new URLSearchParams(window.location.search);
+				return params.get(name);
+			}
+
+			function renderOrdersTable() {
+				var orders = window.ShopMartTracking.getAllOrders();
+				var stages = window.ShopMartTracking.getStages();
+				var tbody = document.getElementById('recentOrdersBody');
+				tbody.innerHTML = '';
+
+				orders.forEach(function (order) {
+					var stageMeta = stages[order.currentStage] || stages[0];
+					var badgeClass = order.currentStage === stages.length - 1 ? 'tracking-status-badge delivered' : 'tracking-status-badge';
+					var tr = document.createElement('tr');
+					tr.innerHTML =
+						'<td><strong>' + escapeHtml(order.trackingId) + '</strong></td>' +
+						'<td>' + escapeHtml(order.productName) + '</td>' +
+						'<td>' + escapeHtml(order.customerName) + '</td>' +
+						'<td><span class="' + badgeClass + '">' + escapeHtml(stageMeta.label) + '</span></td>' +
+						'<td>' + escapeHtml(order.estimatedDelivery) + '</td>' +
+						'<td><button type="button" class="table-track-btn" data-id="' + escapeHtml(order.trackingId) + '">Track</button></td>';
+					tbody.appendChild(tr);
+				});
+
+				tbody.querySelectorAll('.table-track-btn').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						lookupAndRender(btn.getAttribute('data-id'));
+					});
+				});
+			}
+
+			function renderOrder(order) {
+				var stages = window.ShopMartTracking.getStages();
+				var errorBox = document.getElementById('trackingErrorBox');
+				var card = document.getElementById('trackingResultCard');
+
+				if (!order) {
+					card.style.display = 'none';
+					errorBox.style.display = 'block';
+					return;
+				}
+
+				activeTrackingId = order.trackingId;
+				errorBox.style.display = 'none';
+				card.style.display = 'block';
+
+				document.getElementById('resTrackingId').textContent = order.trackingId;
+				document.getElementById('resProduct').textContent = order.productName;
+				document.getElementById('resCustomer').textContent = order.customerName;
+				document.getElementById('resCarrier').textContent = order.carrier;
+				document.getElementById('resEta').textContent = order.estimatedDelivery;
+				document.getElementById('resTotal').textContent = order.total;
+				document.getElementById('resAddress').textContent = order.shippingAddress;
+
+				var currentStageMeta = stages[order.currentStage] || stages[0];
+				var badge = document.getElementById('resStatusBadge');
+				badge.textContent = currentStageMeta.label;
+				badge.className = order.currentStage === stages.length - 1
+					? 'tracking-status-badge delivered'
+					: 'tracking-status-badge';
+
+				var advanceBtn = document.getElementById('advanceStageBtn');
+				if (order.currentStage >= stages.length - 1) {
+					advanceBtn.style.display = 'none';
+				} else {
+					advanceBtn.style.display = 'inline-block';
+				}
+
+				var stepper = document.getElementById('trackingStepper');
+				stepper.innerHTML = '';
+				stages.forEach(function (stage, idx) {
+					var cls = 'tracking-step';
+					if (idx < order.currentStage || (idx === stages.length - 1 && order.currentStage === stages.length - 1)) {
+						cls += ' completed';
+					} else if (idx === order.currentStage) {
+						cls += ' active';
+					}
+					var stepEl = document.createElement('div');
+					stepEl.className = cls;
+					stepEl.innerHTML =
+						'<div class="tracking-step-circle"><i class="fas ' + stage.icon + '"></i></div>' +
+						'<h5>' + escapeHtml(stage.label) + '</h5>' +
+						'<p>' + escapeHtml(stage.location) + '</p>';
+					stepper.appendChild(stepEl);
+				});
+
+				var timeline = document.getElementById('trackingTimeline');
+				timeline.innerHTML = '';
+				var historyDesc = (order.history || []).slice().reverse();
+				historyDesc.forEach(function (entry) {
+					var stageInfo = stages[entry.stage] || stages[0];
+					var item = document.createElement('div');
+					item.className = 'timeline-item';
+					item.innerHTML =
+						'<div class="timeline-dot"></div>' +
+						'<div class="timeline-content">' +
+							'<strong>' + escapeHtml(stageInfo.label) + ' &mdash; ' + escapeHtml(entry.location) + '</strong>' +
+							'<span>' + escapeHtml(entry.timestamp) + '</span>' +
+							'<p>' + escapeHtml(entry.note) + '</p>' +
+						'</div>';
+					timeline.appendChild(item);
+				});
+			}
+
+			function lookupAndRender(trackingId) {
+				var input = document.getElementById('trackingIdInput');
+				var cleaned = String(trackingId || '').trim().toUpperCase();
+				input.value = cleaned;
+
+				var order = window.ShopMartTracking.getOrder(cleaned);
+				if (!order) {
+					document.getElementById('trackingErrorText').textContent =
+						'No shipment found for Delivery Tracking ID "' + cleaned + '". Check the ID or select one of the sample orders below.';
+					renderOrder(null);
+					return;
+				}
+				renderOrder(order);
+			}
+
+			document.getElementById('trackingLookupForm').addEventListener('submit', function (e) {
+				e.preventDefault();
+				lookupAndRender(document.getElementById('trackingIdInput').value);
+			});
+
+			document.querySelectorAll('.sample-chip').forEach(function (chip) {
+				chip.addEventListener('click', function () {
+					lookupAndRender(chip.getAttribute('data-id'));
+				});
+			});
+
+			document.getElementById('advanceStageBtn').addEventListener('click', function () {
+				if (!activeTrackingId) {
+					return;
+				}
+				var updated = window.ShopMartTracking.advanceOrderStage(activeTrackingId);
+				renderOrder(updated);
+				renderOrdersTable();
+			});
+
+			document.getElementById('resCopyBtn').addEventListener('click', function () {
+				if (!activeTrackingId) {
+					return;
+				}
+				var btn = this;
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(activeTrackingId).then(function () {
+						btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+						setTimeout(function () {
+							btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+						}, 1500);
+					});
+				}
+			});
+
+			renderOrdersTable();
+			var initialId = getQueryParam('id');
+			if (initialId) {
+				lookupAndRender(initialId);
+			} else {
+				lookupAndRender('SM-TRK-1001');
+			}
+		})();
+
+		$(function () {
+			$(".topbar ul li").click(function () {
+				$(".topbar ul li").not(this).find("ul").slideUp();
+				$(this).find("ul").slideToggle();
+			});
+			$(".topbar ul li ul li").click(function (e) {
+				e.stopPropagation();
+			});
+			$(".signBtn").click(function (e) {
+				e.preventDefault();
+				$("body").css("overflow", "hidden");
+				$(".loginBox").slideDown();
+			});
+			$(".closeBtn").click(function () {
+				$("body").css("overflow", "visible");
+				$(".loginBox").slideUp();
+			});
+		});
+	</script>
+</body>
+</html>
